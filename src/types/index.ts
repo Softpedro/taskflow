@@ -24,6 +24,15 @@ export interface Task {
   completed: boolean
 }
 
+export interface TaskStats {
+  total: number
+  done: number
+  pending: number
+  urgent: number
+}
+
+
+
 
 
 

@@ -1,5 +1,6 @@
 import { PriorityBadge } from "./PriorityBadge";
 import type { Task } from "../types";
+import { memo } from "react";
 
 interface TaksCardProps {
   task: Task,
@@ -7,7 +8,7 @@ interface TaksCardProps {
   onToggle: (id: string) => void
 }
 
-export function TaskCard({ task, onToggle, onDelete }: TaksCardProps) {
+export const TaskCard = memo(function TaskCard({ task, onDelete, onToggle }: TaksCardProps) {
   // let done = false
   // console.log('render de', title, 'done value', done)
   // const [done, setDone] = useState(false)
@@ -15,7 +16,7 @@ export function TaskCard({ task, onToggle, onDelete }: TaksCardProps) {
   // const [count, setCount] = useState(0)
   // const numbers = []
 
-  console.log('render')
+  // console.log('render')
   const { title, priority, description, completed } = task
   
   return (
@@ -66,4 +67,4 @@ export function TaskCard({ task, onToggle, onDelete }: TaksCardProps) {
       }}>CLick me !</button> */}
     </div>
   )
-}
+})
