@@ -133,9 +133,9 @@ function App() {
         <div className='mx-auto max-w-xl px-4 py-8'>
           {/* <button onClick={() => setShowClock(s => !s)} className='bg-white text-black p-3 cursor-pointer'>On / off</button>
           {showClock && <Header />} */}
-          <Header />
-          <TaskForm onAdd={addTask} />
+          <Header />          
 
+          <TaskForm onAdd={addTask} />
           
           <TaskFilters
             query={query}
