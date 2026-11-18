@@ -5,6 +5,7 @@ interface StatsBarProps{
 }
 
 export function StatsBar({ stats }: StatsBarProps) {
+
   return (
     <div className="my-4 flex flex-warp gap-2 text-sm">
       <span className="rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-slate-300">

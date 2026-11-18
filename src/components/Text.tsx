@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
+import { useState, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from "react";
 
 // interface TextProps {
 //   as?: ElementType
