@@ -1,0 +1,41 @@
+{
+  "tasks": [
+    {
+      "id": "QWE0-12LS-1234-5678-90AB-CDEF",
+      "title": "Diseñar el logo",
+      "description": "Enviar 3 propuestas al cliente",
+      "status": "in_progress",
+      "priority": "high",
+      "completed": false
+    },
+    {
+      "id": "QWE0-12LS-ASD2-5678-90AB-CDEF",
+      "title": "Configurar el repositorio222",
+      "status": "todo",
+      "priority": "urgent",
+      "completed": false
+    },
+    {
+      "id": "QWE0-12LS-IOE5-5678-90AB-CDEF",
+      "title": "Escribir el README",
+      "description": "Instrucciones de instalación y variables de entorno",
+      "status": "done",
+      "priority": "low",
+      "completed": true
+    },
+    {
+      "id": "c5056ad6-409d-471e-9a3d-716997317f99",
+      "title": "asd",
+      "status": "todo",
+      "priority": "medium",
+      "completed": false
+    },
+    {
+      "id": "906e575f-46e3-46c6-8c3f-806bc9f43039",
+      "title": "asd43",
+      "status": "todo",
+      "priority": "medium",
+      "completed": false
+    }
+  ]
+}

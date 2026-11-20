@@ -31,7 +31,7 @@ export function TaskForm({ onAdd }: TaskFormProps) {
       <input
         ref={inputRef}
         type="text"
-        className="flex-1 rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:bg-slate-800 dark:text-slate-100"
+        className="flex-1 rounded-md border px-4 border-slate-300 bg-white px-3 py-2 text-slate-900 dark:bg-slate-800 dark:text-slate-100"
       />
       <button
         type="submit"

@@ -2,7 +2,10 @@ import { PriorityBadge } from "./PriorityBadge";
 import type { Task } from "../types";
 import { memo, useState } from "react";
 import { Modal } from "./Modal";
-import { Text } from "./Text";
+// import { Text } from "./Text";
+import { Link } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+import { getTask } from "@/api/tasks";
 
 interface TaksCardProps {
   task: Task,
@@ -18,7 +21,7 @@ export const TaskCard = memo(function TaskCard({ task, onDelete, onToggle }: Tak
   // const [count, setCount] = useState(0)
   // const numbers = []
   const [confirmOpen, setConfirmOpen] = useState(false)
-
+  const qc = useQueryClient()
 
   // console.log('render')
   const { title, priority, description, completed } = task
@@ -29,19 +32,29 @@ export const TaskCard = memo(function TaskCard({ task, onDelete, onToggle }: Tak
         `rounded-xl border border-slate-700 bg-slate-800 p-4 shadow-lg transition hover:border-sky-500
         ${completed ? 'opacity-60' : ''}`}>
       <div className="flex items-center justify-between gap-3">
-        <Text>Texto de pruebas</Text>
+        {/* <Text>Texto de pruebas</Text>
         <Text as="h1">Texto de pruebas</Text>
         <Text as="label">Texto de pruebas</Text>
-        <Text as="span">Texto de pruebas22</Text>
-        <h3
-          className={`font-semibold text-slate-100 ${
-            completed
-              ? 'line-through'
-              : ''
-          }`}
+        <Text as="span">Texto de pruebas22</Text> */}
+        <Link
+          to={`/task/${task.id}`}
+          onMouseEnter={() => 
+            qc.prefetchQuery({
+              queryKey: ['task', task.id],
+              queryFn: () => getTask(task.id)
+            })
+          }
         >
-          {title}
-        </h3>
+          <h3
+            className={`font-semibold text-slate-100 ${
+              completed
+                ? 'line-through'
+                : ''
+            }`}
+          >
+            {title}
+          </h3>
+        </Link>
         <PriorityBadge priority={ priority } />
       </div>
 

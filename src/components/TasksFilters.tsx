@@ -39,7 +39,7 @@ export function TaskFilters({
         value={query}
         onChange={(e) => onQuery(e.target.value)}
         placeholder="Buscar tarea"
-        className="w-full rounded-md border border-slate-300 bg-white px- py-2 text-slate-900"
+        className="w-full px-4 rounded-md border border-slate-300 bg-white px- py-2 text-slate-900"
       />
 
       <div className="flex gap-2 mt-4">
