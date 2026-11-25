@@ -3,8 +3,9 @@ import { TaskForm } from "@/components/TaskForm"
 import { TaskList } from "@/components/TaskList"
 import { TaskFilters, type SortBy, type StatusFilter } from "@/components/TasksFilters"
 import type { Priority } from "@/types"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query"
 import { useMemo, useState } from "react"
+import { useDebounce } from '@/hooks/useDebounce'
 
 console.log('board page ejecutation')
 
@@ -23,9 +24,11 @@ export function Board() {
   const qc = useQueryClient()
   
   // GET o LEER
-  const { data: tasks, isPending, isError } = useQuery({
-    queryKey: ['tasks'],
-    queryFn: getTasks,
+  const deboundedQuery = useDebounce(query, 600)
+  const { data: tasks, isPending } = useQuery({
+    queryKey: ['tasks', deboundedQuery],
+    queryFn: () => getTasks(deboundedQuery),
+    placeholderData: keepPreviousData,
   })
 
   // ESCRIBIR 
@@ -37,23 +40,23 @@ export function Board() {
 
   const visibleTasks = useMemo(() => {
     let result = tasks ?? []
-    const q = query.trim().toLowerCase()
+    // const q = query.trim().toLowerCase()
 
-    if (q) result = result.filter((t) => t.title.toLocaleLowerCase().includes(q))
-    if (statusFilter !== 'all') result.filter((t) => t.status === statusFilter)
+    // if (q) result = result.filter((t) => t.title.toLocaleLowerCase().includes(q))
+    if (statusFilter !== 'all') result = result.filter((t) => t.status === statusFilter)
     if (sortBy === 'priority') result = [...result].sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority])
     if (sortBy === 'title') result = [...result].sort((a, b) => a.title.localeCompare(b.title))
     
     return result
-  }, [tasks, query, statusFilter, sortBy])
+  }, [tasks, statusFilter, sortBy])
   
-  if (isPending) return <p className="animate-pulse text-slatee-400">Cargando tareas</p>
-  if(isError) return <p className="text-rose-400">No se pudo cargar los datos</p>
+  if (isPending) return <p className="animate-pulse text-slate-400">Cargando tareas</p>
+  if(!tasks) return <p className="text-rose-400">No se pudo cargar los datos</p>
 
 
   return (
     <div className="container max-w-2xl mx-auto">
-      <TaskForm onAdd={(title) => addMutation.mutate(title)} />
+      <TaskForm onAdd={(data) => addMutation.mutateAsync(data)} />
       <TaskFilters
         query={query}
         onQuery={setQuery}

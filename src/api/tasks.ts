@@ -1,5 +1,5 @@
+import type { TaskFormData } from "@/schemas/task"
 import type { Task } from "@/types"
-
 
 const API = import.meta.env.VITE_API_URL
 
@@ -14,21 +14,21 @@ async function http<T>(path: string, options?: RequestInit): Promise<T> {
   
 }
 
-export const getTasks = () => {
-  return http<Task[]>('/tasks')
+export const getTasks = (q = '') => {
+  console.log('GETT')
+  return http<Task[]>(q ? `/tasks?q=${encodeURIComponent(q)}` : '/tasks')
 }
 
 export const getTask = (id: string) => http<Task>(`/tasks/${id}`)
 
-export const createTask = (title: string) =>
+export const createTask = (data: TaskFormData) =>
   http<Task>('/tasks', {
     method: 'POST',
     body: JSON.stringify(
       {
         id: crypto.randomUUID(),
-        title,
+        ...data,   /// title, descript y priority del formulario
         status: 'todo',
-        priority: 'medium',
         completed: false, 
       } satisfies Task
     ),
