@@ -1,6 +1,7 @@
 import { useDisclousure } from "@/hooks/useDisclousure"
-import { cloneElement, createContext, isValidElement, useContext, type ReactElement, type ReactNode } from "react"
-
+import { AnimatePresence, motion } from "motion/react"
+import { cloneElement, createContext, isValidElement, useContext, useEffect, type ReactElement, type ReactNode } from "react"
+import { createPortal } from 'react-dom'
 interface ModalContextValue {
   isOpen: boolean
   open: () => void
@@ -62,20 +63,44 @@ function Trigger({ children, asChild = false }: { children: ReactNode; asChild: 
 
 function Content({ children }: { children: ReactNode }) {
   const { isOpen, close } = useModal()
-  if (!isOpen) return null
-  
-  return (
-    <div
-      className="fixed inset-0 bg-black/60 fleex items-center justify-center z-50"
-      onClick={close}
-    >
-      <div
-        className="bg-slate-800 rounded-xl p-6 w-full max-w-md shadow-xl"
-        onClick={e => e.stopPropagation()}
-      >
-        {children}
-      </div>
-    </div>
+
+  // ESC cierra el modal (con su cleanup, clase 4)
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, close])
+
+  return createPortal(
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          key="backdrop"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={close}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-2xl"
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 10 }}
+            transition={{ type: 'spring', bounce: 0.3, duration: 0.4 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body,
   )
 }
 

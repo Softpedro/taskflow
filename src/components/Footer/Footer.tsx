@@ -1,10 +1,9 @@
-// import { useState } from "react"
-import { suma } from "./socialMedia"
 
 
 export const Footer = () => {
-  // const [count, setCount] = useState(1)
-  suma(1, 2)
-  const p = 'footer'
-  return p
+  return (
+    <div className="mx-auto max-w-3xl pb-8">
+      <p className="text-center">Proyecto hecho con React en TecyLab</p>
+    </div>
+  )
 }

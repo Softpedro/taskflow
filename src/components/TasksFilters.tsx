@@ -1,4 +1,7 @@
+import { cn } from "@/lib/utils"
 import type { Status } from "@/types"
+import { Button } from "@/ui/Button"
+import { motion } from "motion/react"
 
 
 
@@ -44,19 +47,27 @@ export function TaskFilters({
 
       <div className="flex gap-2 mt-4">
         {
-          STATUS_OPTS.map((opt) => (
-            <button
-              key={opt.value}
-              onClick={() => onStatus(opt.value)}
-              className={`rounded-full px-3 py-1 text-xs font-medium ${
-                status === opt.value
-                ? 'bg-sky-600 text-white'
-                : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))
+          STATUS_OPTS.map((opt) => {
+            const active = status === opt.value
+            return (
+              <Button
+                key={opt.value}
+                onClick={() => onStatus(opt.value)}
+                className='relative cursor-pointer rounded-full px-3 py-1 text-xs font-medium'
+              >
+                {active && (
+                  <motion.span
+                    layoutId="status-pill"
+                    className="absolute inset-0 rounded-full bg-accent"
+                    transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
+                  />
+                )}
+                <span className={cn('relative z-10', active ? 'text-white' : 'text-muted hover:text-fg')}>
+                  {opt.label}
+                </span>
+              </Button>
+            )
+          })
         }
 
         <select

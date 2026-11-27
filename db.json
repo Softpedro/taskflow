@@ -13,7 +13,7 @@
       "title": "Configurar el repositorio222",
       "status": "todo",
       "priority": "urgent",
-      "completed": false
+      "completed": true
     },
     {
       "id": "QWE0-12LS-IOE5-5678-90AB-CDEF",
@@ -24,25 +24,10 @@
       "completed": true
     },
     {
-      "id": "c5056ad6-409d-471e-9a3d-716997317f99",
-      "title": "asd",
-      "status": "todo",
-      "priority": "medium",
-      "completed": false
-    },
-    {
       "id": "906e575f-46e3-46c6-8c3f-806bc9f43039",
       "title": "asd43",
       "status": "todo",
       "priority": "medium",
-      "completed": false
-    },
-    {
-      "id": "4c498f97-1c15-4a8f-b83d-9b2b44341e73",
-      "title": "title async",
-      "description": "optional",
-      "priority": "urgent",
-      "status": "todo",
       "completed": false
     },
     {

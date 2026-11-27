@@ -1,5 +1,6 @@
 import type { Task } from "@/types"
 import { TaskCard } from "./TaskCard"
+import { AnimatePresence, motion } from "motion/react"
 
 interface TaskListProps {
   tasks: Task[]
@@ -18,18 +19,19 @@ export function TaskList({ tasks, onToggle, onDelete }: TaskListProps) {
   }
   return (
     <div className='flex flex-col gap-4'>
-      {
-        tasks.map((task) => {
-          return (
-            <TaskCard
-              key={task.id}
-              task={task}
-              onToggle={onToggle}
-              onDelete={onDelete}
-            />
-          )
-        })
-      }
+      <AnimatePresence mode="popLayout">
+        {tasks.map((task, i) => (
+          <motion.div
+            key={task.id}
+            layout
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0, transition: { delay: Math.min(i, 10) * 0.05 } }}
+            exit={{ opacity: 0, x: -60, scale: 0.95, transition: { duration: 0.2 } }}
+          >
+            <TaskCard task={task} onToggle={onToggle} onDelete={onDelete} />
+          </motion.div>
+        ))}
+      </AnimatePresence>
     </div>
   )
 }
