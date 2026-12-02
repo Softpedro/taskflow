@@ -15,7 +15,7 @@ async function http<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 export const getTasks = (q = '') => {
-  console.log('GETT')
+  // console.log('GETT')
   return http<Task[]>(q ? `/tasks?q=${encodeURIComponent(q)}` : '/tasks')
 }
 

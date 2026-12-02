@@ -2,6 +2,15 @@ import { useTheme } from "@/context/ThemeContext"
 import { NavLink } from "react-router-dom"
 import { motion, AnimatePresence } from 'motion/react'
 import { cn } from "@/lib/utils"
+import { useFiltersStore, type StatusFilter } from "@/store/useFiltersStore"
+
+const STATUS_LABEL: Record<StatusFilter, string> = {
+  all: 'Todas',
+  todo: 'Por hacer',
+  in_progress: 'En progreso',
+  in_review: 'En revisión',
+  done: 'Hechas',
+}
 
 const LINKS = [
   {
@@ -23,7 +32,8 @@ const LINKS = [
 
 export const Header = () => {
   const { theme, toggleTheme } = useTheme()
-
+  const status = useFiltersStore((s) => s.status)
+  const resetFilters = useFiltersStore((s) => s.reset)
 
   return (
     <header>
@@ -65,6 +75,23 @@ export const Header = () => {
             ))
           }
         </nav>
+
+
+        <AnimatePresence>
+          {status !== 'all' && (
+            <motion.button
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              onClick={resetFilters}
+              title="Quitar filtros"
+              className="cursor-pointer rounded-full  px-3 py-1 text-xs font-semibold text-accent"
+            >
+              {STATUS_LABEL[status]} X
+            </motion.button>
+          )}
+        </AnimatePresence>
+
         <motion.button
           onClick={toggleTheme}
           whileTap={{ scale: 0.85 }}

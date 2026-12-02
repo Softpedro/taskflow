@@ -1,13 +1,14 @@
 import { createTask, deleteTask, getTasks, toggleeTask } from "@/api/tasks"
 import { TaskForm } from "@/components/TaskForm"
 import { TaskList } from "@/components/TaskList"
-import { TaskFilters, type SortBy, type StatusFilter } from "@/components/TasksFilters"
+import { TaskFilters } from "@/components/TasksFilters"
 import type { Priority } from "@/types"
 import { useMutation, useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query"
-import { useMemo, useState } from "react"
+import { useMemo } from "react"
 import { useDebounce } from '@/hooks/useDebounce'
-
-console.log('board page ejecutation')
+import { useFiltersStore } from "@/store/useFiltersStore"
+import { useAppDispatch } from "@/store/redux/hooks"
+import { showToast } from "@/store/redux/toastSlice"
 
 const PRIORITY_ORDER : Record<Priority, number> = {
   urgent: 0,
@@ -17,10 +18,11 @@ const PRIORITY_ORDER : Record<Priority, number> = {
 }
 
 export function Board() {
-  const [query, setQuery] = useState('')
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
-  const [sortBy, setSortBy] = useState<SortBy>('none')
+  const query = useFiltersStore((s) => s.query)
+  const statusFilter = useFiltersStore((s) => s.status)
+  const sortBy = useFiltersStore((s) => s.sortBy)
 
+  const dispatch = useAppDispatch()
   const qc = useQueryClient()
   
   // GET o LEER
@@ -34,15 +36,24 @@ export function Board() {
   // ESCRIBIR 
   const invalidate = () => qc.invalidateQueries({ queryKey: ['tasks'] })
 
-  const addMutation = useMutation({ mutationFn: createTask, onSuccess: invalidate })
+  const addMutation = useMutation({
+    mutationFn: createTask,
+    onSuccess: () => {
+      invalidate()
+      dispatch(showToast('Tarea creada'))
+    }
+  })
   const toggleMutation = useMutation({ mutationFn: toggleeTask, onSuccess: invalidate })
-  const removeMutation = useMutation({ mutationFn: deleteTask, onSuccess: invalidate })
+  const removeMutation = useMutation({
+    mutationFn: deleteTask,
+    onSuccess: () => {
+      invalidate()
+      dispatch(showToast('Tarea eliminada'))
+    }
+  })
 
   const visibleTasks = useMemo(() => {
     let result = tasks ?? []
-    // const q = query.trim().toLowerCase()
-
-    // if (q) result = result.filter((t) => t.title.toLocaleLowerCase().includes(q))
     if (statusFilter !== 'all') result = result.filter((t) => t.status === statusFilter)
     if (sortBy === 'priority') result = [...result].sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority])
     if (sortBy === 'title') result = [...result].sort((a, b) => a.title.localeCompare(b.title))
@@ -53,18 +64,10 @@ export function Board() {
   if (isPending) return <p className="animate-pulse text-slate-400">Cargando tareas</p>
   if(!tasks) return <p className="text-rose-400">No se pudo cargar los datos</p>
 
-
   return (
     <div className="container max-w-2xl mx-auto">
       <TaskForm onAdd={(data) => addMutation.mutateAsync(data)} />
-      <TaskFilters
-        query={query}
-        onQuery={setQuery}
-        status={statusFilter}
-        onStatus={setStatusFilter}
-        sortBy={sortBy}
-        onSort={setSortBy}
-      />
+      <TaskFilters />
       <div>
         {visibleTasks.length} de {tasks.length}
       </div>

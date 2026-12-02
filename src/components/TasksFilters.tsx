@@ -1,21 +1,7 @@
 import { cn } from "@/lib/utils"
-import type { Status } from "@/types"
 import { Button } from "@/ui/Button"
 import { motion } from "motion/react"
-
-
-
-export type StatusFilter = 'all' | Status
-export type SortBy = 'none' | 'priority' | 'title'
-
-interface TaskFiltersProps {
-  query: string
-  onQuery: (v: string) => void
-  status: StatusFilter
-  onStatus: (v: StatusFilter) => void
-  sortBy: SortBy
-  onSort: (v: SortBy) => void
-}
+import { type StatusFilter, type SortBy, useFiltersStore } from '@/store/useFiltersStore'
 
 const STATUS_OPTS: { value: StatusFilter; label: string }[] = [
   { value: 'all', label: 'Todas' },
@@ -25,22 +11,20 @@ const STATUS_OPTS: { value: StatusFilter; label: string }[] = [
   { value: 'done', label: 'hechas' },
 ]
 
-export function TaskFilters({
-    query,
-    onQuery,
-    status,
-    onStatus,
-    sortBy,
-    onSort
-  }: TaskFiltersProps ) {
-
+export function TaskFilters() {
+  const query = useFiltersStore((s) => s.query)
+  const status = useFiltersStore((s) => s.status)
+  const sortBy = useFiltersStore((s) => s.sortBy)
+  const setQuery = useFiltersStore((s) => s.setQuery)
+  const setStatus = useFiltersStore((s) => s.setStatus)
+  const setSortBy = useFiltersStore((s) => s.setSortBy)
 
   return (
     <div className="mb-4 spacex-y-3">
 
       <input
         value={query}
-        onChange={(e) => onQuery(e.target.value)}
+        onChange={(e) => setQuery(e.target.value)}
         placeholder="Buscar tarea"
         className="w-full px-4 rounded-md border border-slate-300 bg-white px- py-2 text-slate-900"
       />
@@ -52,7 +36,7 @@ export function TaskFilters({
             return (
               <Button
                 key={opt.value}
-                onClick={() => onStatus(opt.value)}
+                onClick={() => setStatus(opt.value)}
                 className='relative cursor-pointer rounded-full px-3 py-1 text-xs font-medium'
               >
                 {active && (
@@ -72,7 +56,7 @@ export function TaskFilters({
 
         <select
           value={sortBy}
-          onChange={(e) => onSort(e.target.value as SortBy)}
+          onChange={(e) => setSortBy(e.target.value as SortBy)}
           className="ml-auto rounded-md border border-slate-300 bg-white px-2 py-1 text-sm"
         >
           <option value="none">Sin orden</option>

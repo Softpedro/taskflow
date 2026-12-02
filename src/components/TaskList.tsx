@@ -17,6 +17,7 @@ export function TaskList({ tasks, onToggle, onDelete }: TaskListProps) {
       </p>
     )
   }
+  
   return (
     <div className='flex flex-col gap-4'>
       <AnimatePresence mode="popLayout">

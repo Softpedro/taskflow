@@ -101,12 +101,12 @@ export const TaskCard = memo(function TaskCard({ task, onDelete, onToggle }: Tak
         >
           {completed ? 'Completado' : 'Pendiente'}
         </button>
-        <button
+        {/* <button
           className="ml-auto text-slate-500 transtion hover:text-rose-400"
           onClick={() => setConfirmOpen(true)}
         >
           Delete
-        </button>
+        </button> */}
       </div>
 
       <Modal open={confirmOpen} onOpenChange={setConfirmOpen}>

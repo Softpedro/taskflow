@@ -1,9 +1,10 @@
 import { Footer } from "@/components/Footer/Footer"
 import { Header } from "@/components/Header"
+import { Toast } from "@/components/Toast"
 import { AuthProvider } from "@/context/AuthContext"
 import { ThemeContext, type Theme } from "@/context/ThemeContext"
 import { useLocalStorage } from "@/hooks/useLocalStorage"
-import { motion, AnimatePresence, MotionConfig } from 'motion/react'
+import { motion, MotionConfig } from 'motion/react'
 // import { Header } from "@/components/Header"
 import { Outlet } from "react-router-dom"
 
@@ -26,6 +27,7 @@ export function AppLayout() {
               <Outlet />
             </motion.main>
             <Footer />
+            <Toast />
           </div>
         </MotionConfig>
       </AuthProvider>

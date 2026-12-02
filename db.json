@@ -1,14 +1,6 @@
 {
   "tasks": [
     {
-      "id": "QWE0-12LS-1234-5678-90AB-CDEF",
-      "title": "Diseñar el logo",
-      "description": "Enviar 3 propuestas al cliente",
-      "status": "in_progress",
-      "priority": "high",
-      "completed": false
-    },
-    {
       "id": "QWE0-12LS-ASD2-5678-90AB-CDEF",
       "title": "Configurar el repositorio222",
       "status": "todo",
@@ -24,16 +16,17 @@
       "completed": true
     },
     {
-      "id": "906e575f-46e3-46c6-8c3f-806bc9f43039",
-      "title": "asd43",
-      "status": "todo",
-      "priority": "medium",
-      "completed": false
-    },
-    {
       "id": "23cfd8d3-2bb9-4fd3-af13-e9e591156a44",
       "title": "asdasd",
       "description": "",
+      "priority": "medium",
+      "status": "todo",
+      "completed": false
+    },
+    {
+      "id": "27710301-f343-41c9-8351-f25bc6f961f4",
+      "title": "asdasd",
+      "description": "asdads",
       "priority": "medium",
       "status": "todo",
       "completed": false

@@ -1,0 +1,23 @@
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+
+const initialState = {
+  message: null,
+  id: 0,
+}
+
+const toastSlice = createSlice({
+  name: 'toast',
+  initialState,
+  reducers: {
+    showToast: (state, action:PayloadAction<string>) => {
+      state.message = action.payload
+      state.id += 1
+    },
+    hideToast: (state) => {
+      state.message = null
+    },
+  },
+})
+
+export const { showToast, hideToast } = toastSlice.actions
+export default toastSlice.reducer

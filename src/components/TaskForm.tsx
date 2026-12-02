@@ -6,7 +6,7 @@ interface TaskFormProps {
 }
 
 export function TaskForm({ onAdd }: TaskFormProps) {
-  console.log('render taskform')
+  // console.log('render taskform')
   const {
     register,
     handleSubmit,
@@ -24,7 +24,7 @@ export function TaskForm({ onAdd }: TaskFormProps) {
     }
   })
 
-  console.log('en vivo', watch('title'))
+  // console.log('en vivo', watch('title'))
 
   const onSubmit = async (data: TaskFormData) => {
     try {
