@@ -28,6 +28,11 @@ const LINKS = [
     label: 'Admin',
     end: false
   },
+  {
+    to: '/compiler',
+    label: 'Compiler',
+    end: false
+  },
 ]
 
 export const Header = () => {

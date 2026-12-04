@@ -45,7 +45,6 @@ export const toggleeTask = (task: Task) =>
 export const deleteTask = (id: string) =>
   http<void>(`/tasks/${id}`, { method: 'DELETE' })
 
-
 export const renameTask = async (p: { id: string; title: string}): Promise<Task> => {
   return http<Task>(`/tasks/${p.id}`, {
     method: 'PATCH',

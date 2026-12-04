@@ -9,6 +9,7 @@ import { ErrorPage } from "./pages/ErrorPage";
 import { Stats } from "./pages/Stats";
 import { Login } from "./pages/Login";
 import { RequireRole } from "./auth/guards";
+import { CompilerDemo } from './pages/CompilerDemo'
 
 const AdminPanel = lazy(() => import('./pages/AdminPanel'))
 
@@ -49,6 +50,10 @@ export const router = createBrowserRouter([
       {
         path: 'stats',
         element: <Stats />
+      },
+      {
+        path: 'compiler',
+        element: <CompilerDemo />
       },
       {
         path: '*',

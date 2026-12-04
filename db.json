@@ -2,7 +2,7 @@
   "tasks": [
     {
       "id": "QWE0-12LS-ASD2-5678-90AB-CDEF",
-      "title": "Configurar el repositorio222",
+      "title": "Configurar el repositorio",
       "status": "todo",
       "priority": "urgent",
       "completed": true
@@ -14,22 +14,6 @@
       "status": "done",
       "priority": "low",
       "completed": true
-    },
-    {
-      "id": "23cfd8d3-2bb9-4fd3-af13-e9e591156a44",
-      "title": "asdasd",
-      "description": "",
-      "priority": "medium",
-      "status": "todo",
-      "completed": false
-    },
-    {
-      "id": "27710301-f343-41c9-8351-f25bc6f961f4",
-      "title": "asdasd",
-      "description": "asdads",
-      "priority": "medium",
-      "status": "todo",
-      "completed": false
     }
   ]
 }

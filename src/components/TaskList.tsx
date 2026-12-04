@@ -26,8 +26,8 @@ export function TaskList({ tasks, onToggle, onDelete }: TaskListProps) {
             key={task.id}
             layout
             initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0, transition: { delay: Math.min(i, 10) * 0.05 } }}
-            exit={{ opacity: 0, x: -60, scale: 0.95, transition: { duration: 0.2 } }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, x: -60, scale: 0.95, transition: { duration: 0.1 } }}
           >
             <TaskCard task={task} onToggle={onToggle} onDelete={onDelete} />
           </motion.div>

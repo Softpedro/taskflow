@@ -82,10 +82,9 @@ export const TaskCard = memo(function TaskCard({ task, onDelete, onToggle }: Tak
           <div className="flex shrink-0 items-center gap-1">
             <PriorityBadge priority={priority} />
             <Button
-              variant="ghost"
               size="sm"
               onClick={() => setConfirmOpen(true)}
-              className="opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100"
+              className="opacity-100 transition-opacity"
             >
               Eliminar
             </Button>

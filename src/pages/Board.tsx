@@ -2,9 +2,9 @@ import { createTask, deleteTask, getTasks, toggleeTask } from "@/api/tasks"
 import { TaskForm } from "@/components/TaskForm"
 import { TaskList } from "@/components/TaskList"
 import { TaskFilters } from "@/components/TasksFilters"
-import type { Priority } from "@/types"
+import type { Priority, Task } from "@/types"
 import { useMutation, useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query"
-import { useMemo } from "react"
+import { startTransition, useMemo, useOptimistic } from "react"
 import { useDebounce } from '@/hooks/useDebounce'
 import { useFiltersStore } from "@/store/useFiltersStore"
 import { useAppDispatch } from "@/store/redux/hooks"
@@ -16,6 +16,11 @@ const PRIORITY_ORDER : Record<Priority, number> = {
   medium: 2,
   low: 3
 }
+
+type OptimisticAction =
+  | { type: 'delete'; id: string }
+  | { type: 'toggle'; id: string }
+
 
 export function Board() {
   const query = useFiltersStore((s) => s.query)
@@ -43,8 +48,8 @@ export function Board() {
       dispatch(showToast('Tarea creada'))
     }
   })
-  const toggleMutation = useMutation({ mutationFn: toggleeTask, onSuccess: invalidate })
-  const removeMutation = useMutation({
+  const { mutateAsync: toggleTaskAsync } = useMutation({ mutationFn: toggleeTask, onSuccess: invalidate })
+  const { mutateAsync: removeTaskAsync } = useMutation({
     mutationFn: deleteTask,
     onSuccess: () => {
       invalidate()
@@ -60,6 +65,44 @@ export function Board() {
     
     return result
   }, [tasks, statusFilter, sortBy])
+
+  const [optimisticTasks, applyOptimistic] = useOptimistic(
+    visibleTasks,
+    (current: Task[], action: OptimisticAction) => {
+      switch (action.type) {
+        case 'delete': 
+          return current.filter((t) => t.id !== action.id)
+        case 'toggle':
+          return current.map((t) => (t.id === action.id ? { ...t, completed: !t.completed } : t))
+      }
+    }
+  )
+
+  const handleDelete = (id: string) => {
+    startTransition(async () => {
+      applyOptimistic({ type: 'delete', id })
+      try {
+        await removeTaskAsync(id)
+      } catch {
+// Onerror
+      }
+    })
+  }
+
+  const handleToggle = (id: string) => {
+    const task = tasks?.find(() => task.id === id)
+    if (!task) return
+    
+    startTransition(async () => {
+      applyOptimistic({ type: 'toggle', id })
+      try {
+        await toggleTaskAsync(task)
+      } catch {
+        // error
+      }
+    })
+// removeTaskAsync
+  }
   
   if (isPending) return <p className="animate-pulse text-slate-400">Cargando tareas</p>
   if(!tasks) return <p className="text-rose-400">No se pudo cargar los datos</p>
@@ -69,15 +112,12 @@ export function Board() {
       <TaskForm onAdd={(data) => addMutation.mutateAsync(data)} />
       <TaskFilters />
       <div>
-        {visibleTasks.length} de {tasks.length}
+        {optimisticTasks.length} de {tasks.length}
       </div>
       <TaskList
         tasks={visibleTasks}
-        onToggle={(id) => {
-          const task = tasks.find((t) => t.id === id)
-          if(task) toggleMutation.mutate(task)
-        }}
-        onDelete={(id) => removeMutation.mutate(id)}
+        onToggle={handleToggle}
+        onDelete={handleDelete}
       />
     </div>
   )
