@@ -12,7 +12,7 @@ export function TaskForm({ onAdd }: TaskFormProps) {
     handleSubmit,
     reset,
     setError,
-    watch,
+    // watch,
     formState: { errors, isSubmitted },
   } = useForm<TaskFormData>({
     resolver: zodResolver(taskSchema),

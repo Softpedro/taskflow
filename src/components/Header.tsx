@@ -3,6 +3,7 @@ import { NavLink } from "react-router-dom"
 import { motion, AnimatePresence } from 'motion/react'
 import { cn } from "@/lib/utils"
 import { useFiltersStore, type StatusFilter } from "@/store/useFiltersStore"
+import { useAuth } from "@/context/AuthContext"
 
 const STATUS_LABEL: Record<StatusFilter, string> = {
   all: 'Todas',
@@ -39,6 +40,7 @@ export const Header = () => {
   const { theme, toggleTheme } = useTheme()
   const status = useFiltersStore((s) => s.status)
   const resetFilters = useFiltersStore((s) => s.reset)
+  const { user, logout } = useAuth()
 
   return (
     <header>
@@ -96,7 +98,17 @@ export const Header = () => {
             </motion.button>
           )}
         </AnimatePresence>
-
+        {
+          user && (
+            <button
+              onClick={logout}
+              title={user.email}
+              className="cursor-pointer rounded-full border border-line px-3 py-1 text-xs font-semibold text-muted hover:text-fg"
+            >
+              Salir
+            </button>
+          )
+        }
         <motion.button
           onClick={toggleTheme}
           whileTap={{ scale: 0.85 }}

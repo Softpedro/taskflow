@@ -1,53 +1,65 @@
+import { supabase } from "@/lib/supabase"
 import type { TaskFormData } from "@/schemas/task"
 import type { Task } from "@/types"
 
-const API = import.meta.env.VITE_API_URL
+const COLUMNS = 'id, title, description, status, priority, completed'
 
-async function http<T>(path: string, options?: RequestInit): Promise<T> {
-  const r = await fetch(`${API}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  })
-
-  if (!r.ok) throw new Error(`HTTP ${r.status}`)
-  return r.json()
+export const getTasks = async (q = '') => {
+  let query = supabase.from('tasks').select(COLUMNS).order('created_at')
+  if (q) query = query.ilike('title', `%${q}%`)
+  
+  const { data, error } = await query
+  if (error) throw error
+  return data as Task[]
   
 }
 
-export const getTasks = (q = '') => {
-  // console.log('GETT')
-  return http<Task[]>(q ? `/tasks?q=${encodeURIComponent(q)}` : '/tasks')
+export const getTask = async (id: string) => {
+  const { data, error } = await supabase.from('tasks').select(COLUMNS).eq('id', id).single()
+  if (error) throw error
+  return data as Task
 }
 
-export const getTask = (id: string) => http<Task>(`/tasks/${id}`)
+export const createTask =  async (form: TaskFormData) => {
+  const { data, error } = await supabase
+    .from('tasks')
+    .insert({
+      ...form, status: 'todo', completed: false
+    })
+    .select(COLUMNS)
+    .single()
+  if (error) throw error
+  return data as Task 
+}
 
-export const createTask = (data: TaskFormData) =>
-  http<Task>('/tasks', {
-    method: 'POST',
-    body: JSON.stringify(
-      {
-        id: crypto.randomUUID(),
-        ...data,   /// title, descript y priority del formulario
-        status: 'todo',
-        completed: false, 
-      } satisfies Task
-    ),
-  })
-
-
-export const toggleeTask = (task: Task) => 
-  http<Task>(`/tasks/${task.id}`, {
-      method: 'PATCH',
-      body: JSON.stringify({completed: !task.completed})
-  })
+export const toggleeTask = async (task: Task) => {
+  const { data, error } = await supabase
+    .from('tasks')
+    .update({
+      completed: !task.completed
+    })
+    .eq('id', task.id)
+    .select(COLUMNS)
+    .single()
+  if (error) throw error
+  return data as Task
+} 
     
 
-export const deleteTask = (id: string) =>
-  http<void>(`/tasks/${id}`, { method: 'DELETE' })
+export const deleteTask = async (id: string) => {
+  const { error } = await supabase.from('tasks').delete().eq('id', id)
+  if (error) throw error
+}
 
 export const renameTask = async (p: { id: string; title: string}): Promise<Task> => {
-  return http<Task>(`/tasks/${p.id}`, {
-    method: 'PATCH',
-    body: JSON.stringify({title: p.title})
-  })
+  const { data, error } = await supabase
+    .from('tasks')
+    .update({
+      title: p.title
+    })
+    .eq('id', p.id)
+    .select(COLUMNS)
+    .single()
+  if (error) throw error
+  return data as Task
 }

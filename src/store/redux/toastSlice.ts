@@ -1,6 +1,11 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
-const initialState = {
+interface ToastState {
+  message: string | null
+  id: number
+}
+
+const initialState: ToastState = {
   message: null,
   id: 0,
 }

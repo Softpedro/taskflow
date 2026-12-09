@@ -21,7 +21,7 @@ export function TaskList({ tasks, onToggle, onDelete }: TaskListProps) {
   return (
     <div className='flex flex-col gap-4'>
       <AnimatePresence mode="popLayout">
-        {tasks.map((task, i) => (
+        {tasks.map((task) => (
           <motion.div
             key={task.id}
             layout

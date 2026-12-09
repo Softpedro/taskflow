@@ -90,7 +90,7 @@ export function Board() {
   }
 
   const handleToggle = (id: string) => {
-    const task = tasks?.find(() => task.id === id)
+    const task = tasks?.find((t) => t.id === id)
     if (!task) return
     
     startTransition(async () => {

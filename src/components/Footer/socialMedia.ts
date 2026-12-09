@@ -1,5 +1,5 @@
 
-export function suma(a, b) {
+export function suma(a: number, b: number) {
   const sumaFinal = a + b
   return sumaFinal
 }
